@@ -6,7 +6,7 @@ from api.schemas import WateringFrequencyPeriodType, WateringTimeType, SunRequir
 
 class User(Base):
     __tablename__ = "users"
-    id = Column(Integer, primary_key=True, index=True)
+    id = Column(Integer, primary_key=True, index=True, autoincrement=True)
     username = Column(String(255), unique=True, index=True)
     admin = Column(Boolean)
     hashed_password = Column(String(128))
@@ -16,21 +16,21 @@ class User(Base):
 
 class Plant(Base):
     __tablename__ = "plants"
-    id = Column(Integer, primary_key=True, index=True)
+    id = Column(Integer, primary_key=True, autoincrement=True, index=True)
     name = Column(String(255))
     scientific_name = Column(String(255))
-    type = Column(Enum(PlantType))
+    type = Column(String)  # Use String for portability with SQLite
     created_at = Column(DateTime)
     watering_freq = Column(Integer)
-    watering_period = Column(Enum(WateringFrequencyPeriodType))
-    watering_time = Column(Enum(WateringTimeType))
-    sun_requirement = Column(Enum(SunRequirementType))
+    watering_period = Column(String)
+    watering_time = Column(String)
+    sun_requirement = Column(String)
     external_link = Column(Text)
 
 
 class UserGroup(Base):
     __tablename__ = "user_groups"
-    id = Column(Integer, primary_key=True, index=True)
+    id = Column(Integer, primary_key=True, index=True, autoincrement=True)
     user_id = Column(Integer, ForeignKey("users.id"))
     is_default = Column(Boolean, default=False)
     name = Column(String(128))
@@ -46,7 +46,7 @@ class UserGroup(Base):
 
 class UserPlant(Base):
     __tablename__ = "user_plants"
-    id = Column(Integer, primary_key=True, index=True)
+    id = Column(Integer, primary_key=True, index=True, autoincrement=True)
     user_id = Column(Integer, ForeignKey("users.id"))
     plant_id = Column(Integer, ForeignKey("plants.id"))
     nickname = Column(String(128))
@@ -62,7 +62,7 @@ class UserPlant(Base):
 
 class UserPlantNotes(Base):
     __tablename__ = "user_plant_notes"
-    id = Column(Integer, primary_key=True, index=True)
+    id = Column(Integer, primary_key=True, index=True, autoincrement=True)
     user_plant_id = Column(Integer, ForeignKey("user_plants.id"))
     user_id = Column(Integer, ForeignKey("users.id"))
     created_at = Column(DateTime)
@@ -71,7 +71,7 @@ class UserPlantNotes(Base):
 
 class UserInviteCodes(Base):
     __tablename__ = "user_invite_codes"
-    id = Column(Integer, primary_key=True, index=True)
+    id = Column(Integer, primary_key=True, index=True, autoincrement=True)
     username = Column(String(255), unique=True)
     invite_code = Column(String(255), unique=True)
     created_at = Column(DateTime)
