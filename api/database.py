@@ -1,3 +1,4 @@
+import os
 from sqlalchemy.ext.declarative import declarative_base
 
 # Define the Base for SQLAlchemy models
@@ -7,8 +8,8 @@ Base = declarative_base()
 from sqlalchemy import create_engine, event
 from sqlalchemy.orm import sessionmaker
 
-# SQLite database connection URL
-DATABASE_URL = "sqlite:///plantmanager.db"
+# Use environment variable for flexibility and default to persistent storage
+DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:////var/data/plantmanager.db")
 
 # Create SQLAlchemy engine
 engine = create_engine(DATABASE_URL, connect_args={"check_same_thread": False})
